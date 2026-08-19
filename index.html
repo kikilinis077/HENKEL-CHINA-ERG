@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Henkel China ERG 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .glass-panel {
+      background: rgba(22, 27, 34, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pillar-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto relative overflow-x-hidden">
+
+  <!-- 背景流光装饰 -->
+  <div class="fixed top-[-10%] left-[-20%] w-[300px] h-[300px] rounded-full bg-red-600/10 blur-[100px] pointer-events-none"></div>
+  <div class="fixed bottom-[10%] right-[-20%] w-[280px] h-[280px] rounded-full bg-blue-600/10 blur-[100px] pointer-events-none"></div>
+
+  <!-- 顶部 Header -->
+  <header class="w-full mb-4 relative z-10">
+    <div class="flex items-center justify-between mb-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider bg-red-500/10 text-red-400 border border-red-500/20 uppercase">
+        Henkel China
+      </span>
+      <span class="text-xs text-gray-400 font-medium">Outlook 2026</span>
+    </div>
+    <h1 class="text-2xl font-black text-white tracking-tight">Employee Resource Group</h1>
+  </header>
+
+  <!-- 关于 ERG 概览卡片 -->
+  <section class="glass-panel w-full p-4 rounded-2xl mb-4 relative z-10">
+    <div class="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Connection • Co-Creation • Impact</div>
+    <p class="text-xs leading-relaxed text-gray-300">
+      An employee-driven platform connecting people across teams and perspectives. Empowering everyone to go beyond participation — to shape culture, amplify voices, and create real impact.
+    </p>
+  </section>
+
+  <!-- 支柱导航切换 (Tab Selector) -->
+  <section class="w-full mb-3 relative z-10">
+    <div class="flex gap-2 overflow-x-auto hide-scrollbar py-1">
+      <button onclick="selectPillar(0)" id="tab-0" class="pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-lg shadow-red-600/30">Gender</button>
+      <button onclick="selectPillar(1)" id="tab-1" class="pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-gray-800/80 text-gray-400">Personality</button>
+      <button onclick="selectPillar(2)" id="tab-2" class="pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-gray-800/80 text-gray-400">Generation</button>
+      <button onclick="selectPillar(3)" id="tab-3" class="pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-gray-800/80 text-gray-400">Disability</button>
+    </div>
+  </section>
+
+  <!-- 支柱详情展示区域 -->
+  <section class="w-full flex-1 relative z-10 mb-4">
+    <div id="pillar-content" class="glass-panel p-5 rounded-2xl min-h-[280px] flex flex-col justify-between border-t-2 border-t-red-500">
+      <!-- 动态插入内容 -->
+    </div>
+  </section>
+
+  <!-- 底部微互动 CTA -->
+  <footer class="w-full text-center relative z-10">
+    <div class="glass-panel py-2.5 px-4 rounded-xl flex items-center justify-between">
+      <span class="text-xs text-gray-400">Be part of the journey in 2026</span>
+      <span class="text-xs font-semibold text-red-400 flex items-center gap-1">
+        Explore More →
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const pillars = [
+      {
+        title: "ERG Gender",
+        themeColor: "red",
+        tagline: "Equality & Inclusive Growth",
+        desc: "Empowering gender equality and inclusive career development. Supporting both women and men in career growth while fostering workplace balance.",
+        highlights: ["Lunchtime Shero", "Parenting Activities", "WLB Lab"],
+        accentBorder: "border-t-red-500",
+        pillBg: "bg-red-500/10 text-red-400 border-red-500/20"
+      },
+      {
+        title: "ERG Personality",
+        themeColor: "amber",
+        tagline: "Self-Awareness & Influence",
+        desc: "Enhancing self-awareness to realize unique strengths and increase positive influence through interactive workshops and shared journeys.",
+        highlights: ["The Magic Mirror", "DiSC Exploration", "MBTI Workshops"],
+        accentBorder: "border-t-amber-500",
+        pillBg: "bg-amber-500/10 text-amber-400 border-amber-500/20"
+      },
+      {
+        title: "ERG Generation",
+        themeColor: "sky",
+        tagline: "Bridging Ages & Future Topics",
+        desc: "Connecting generations for mutual collaboration. Bridging perspectives through open dialogue and exploring future topics such as AI.",
+        highlights: ["GenBridge Dialogue", "AI in Future Work", "Cross-Gen Mentoring"],
+        accentBorder: "border-t-sky-500",
+        pillBg: "bg-sky-500/10 text-sky-400 border-sky-500/20"
+      },
+      {
+        title: "ERG Disability",
+        themeColor: "emerald",
+        tagline: "Accessibility & Empathy",
+        desc: "Building a more accessible environment. Supporting autism and diverse abilities while bringing empathy and real inclusion into daily experiences.",
+        highlights: ["Midday Cinema", "Power to Ride", "Road to Inclusion"],
+        accentBorder: "border-t-emerald-500",
+        pillBg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+      }
+    ];
+
+    function selectPillar(index) {
+      const p = pillars[index];
+      const container = document.getElementById('pillar-content');
+
+      // 更新选项卡样式
+      for (let i = 0; i < pillars.length; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === index) {
+          tab.className = "pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-red-600 text-white shadow-lg shadow-red-600/30";
+        } else {
+          tab.className = "pillar-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-gray-800/80 text-gray-400";
+        }
+      }
+
+      // 更新卡片内容
+      container.className = `glass-panel p-5 rounded-2xl min-h-[280px] flex flex-col justify-between border-t-2 ${p.accentBorder} transition-all duration-300`;
+      container.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-lg font-bold text-white">${p.title}</h2>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-medium border ${p.pillBg}">${p.tagline}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-gray-300 mt-2 mb-4">${p.desc}</p>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-gray-400 mb-2 uppercase tracking-wider">Key Initiatives</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.highlights.map(item => `<span class="px-2.5 py-1 rounded-lg text-xs bg-gray-800/80 text-gray-200 border border-gray-700/50">${item}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 初始化加载第一个 Pillar
+    selectPillar(0);
+  </script>
+</body>
+</html>
