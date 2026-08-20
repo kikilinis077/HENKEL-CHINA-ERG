@@ -1,2 +1,1 @@
-# HENKEL-CHINA-ERG
-for all ERG website
+# Henkel_CN_ERG_InfoCard
