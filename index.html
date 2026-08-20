@@ -12,34 +12,33 @@
       --dark-lilac: #69008C;
       --bright-mint: #A2ECBA;
       --henkel-red: #E1000F;
-      --mint-bg: #cbf5da;
     }
 
     body {
-      background: linear-gradient(180deg, #bbf1ce 0%, #a2ecba 45%, #88e2a6 100%);
-      color: #1a202c;
-      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+      background: linear-gradient(180deg, #69008C 0%, #4d0066 60%, #3b004f 100%);
+      color: #FFFFFF;
+      font-family: 'Outfit', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
     }
 
-    /* 亮色清新卡片 */
-    .mint-card {
-      background: rgba(255, 255, 255, 0.88);
+    /* 紫底深色磨砂卡片 */
+    .lilac-card {
+      background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 25px -5px rgba(105, 0, 140, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(162, 236, 186, 0.25);
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
     }
 
-    /* 主色调紫色纯正强调标 */
-    .lilac-pill {
-      background-color: rgba(105, 0, 140, 0.08);
-      color: #69008C;
-      border: 1px solid rgba(105, 0, 140, 0.2);
-      font-weight: 700;
+    /* 亮绿小胶囊标签 */
+    .mint-pill {
+      background-color: rgba(162, 236, 186, 0.15);
+      color: #A2ECBA;
+      border: 1px solid rgba(162, 236, 186, 0.35);
+      font-weight: 600;
     }
 
     .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -48,9 +47,9 @@
 </head>
 <body class="min-h-screen flex flex-col p-4 max-w-md mx-auto relative">
 
-  <!-- 背景柔光装饰 (增加层次感) -->
-  <div class="fixed top-[-10%] right-[-10%] w-[260px] h-[260px] rounded-full bg-white/40 blur-[80px] pointer-events-none"></div>
-  <div class="fixed bottom-[10%] left-[-10%] w-[240px] h-[240px] rounded-full bg-[#69008C]/10 blur-[80px] pointer-events-none"></div>
+  <!-- 背景柔光装饰 -->
+  <div class="fixed top-[-10%] right-[-10%] w-[260px] h-[260px] rounded-full bg-[#A2ECBA]/15 blur-[90px] pointer-events-none"></div>
+  <div class="fixed bottom-[10%] left-[-10%] w-[240px] h-[240px] rounded-full bg-[#E1000F]/15 blur-[90px] pointer-events-none"></div>
 
   <!-- Header -->
   <header class="w-full mb-3.5 relative z-10 pt-1">
@@ -59,35 +58,65 @@
       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-[#E1000F] text-white uppercase shadow-sm">
         Henkel China
       </span>
-      <!-- 语言切换 -->
-      <div class="bg-white/80 p-0.5 rounded-full border border-[#69008C]/20 flex items-center shadow-sm">
-        <button onclick="setLang('zh')" id="btn-zh" class="px-3 py-0.5 rounded-full text-[11px] font-black transition-all bg-[#69008C] text-white shadow-sm">中</button>
-        <button onclick="setLang('en')" id="btn-en" class="px-3 py-0.5 rounded-full text-[11px] font-bold transition-all text-[#69008C] hover:text-black">EN</button>
+      <!-- 语言切换开关 -->
+      <div class="bg-black/30 p-0.5 rounded-full border border-white/20 flex items-center shadow-sm">
+        <button type="button" onclick="window.setLang('zh')" id="btn-zh" class="px-3 py-0.5 rounded-full text-[11px] font-black transition-all bg-[#A2ECBA] text-[#490062] shadow-sm">中</button>
+        <button type="button" onclick="window.setLang('en')" id="btn-en" class="px-3 py-0.5 rounded-full text-[11px] font-bold transition-all text-white/80 hover:text-white">EN</button>
       </div>
     </div>
-    <h1 id="txt-title" class="text-2xl font-black text-[#69008C] tracking-tight leading-tight">员工资源小组</h1>
-    <p class="text-[11px] font-black text-[#69008C]/70 tracking-widest uppercase mt-0.5">Employee Resource Group</p>
+    <h1 id="txt-title" class="text-2xl font-black text-white tracking-tight leading-tight">员工资源小组</h1>
+    <p class="text-[11px] font-black text-[#A2ECBA] tracking-widest uppercase mt-0.5">Employee Resource Group</p>
   </header>
 
-  <!-- Overview -->
-  <section class="mint-card w-full p-4 rounded-2xl mb-3.5 relative z-10 border-l-4 border-l-[#E1000F]">
-    <div class="text-[11px] font-black text-[#69008C] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-[#E1000F]"></span>
+  <!-- 愿景概览卡片 -->
+  <section class="lilac-card w-full p-4 rounded-2xl mb-3.5 relative z-10 border-l-4 border-l-[#E1000F]">
+    <div class="text-[11px] font-black text-[#A2ECBA] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-[#A2ECBA]"></span>
       <span id="txt-slogan">联结 • 共创 • 影响力</span>
     </div>
-    <p id="txt-desc" class="text-xs leading-relaxed text-slate-700 font-medium">Henkel China ERG（员工资源小组）是一个连接、共创与影响力的平台。在这里，不同的人被连接在一起，让想法不仅被表达，更被实现。通过一系列有温度的项目与活动，ERG 鼓励每一位员工超越“参与”，共同塑造文化、放大声音，并创造真实的影响。</p>
+    <p id="txt-desc" class="text-xs leading-relaxed text-white/90 font-normal">
+      Henkel China ERG（员工资源小组）是一个连接、共创与影响力的平台。在这里，不同的人被连接在一起，让想法不仅被表达，更被实现。通过一系列有温度的项目与活动，ERG 鼓励每一位员工超越“参与”，共同塑造文化、放大声音，并创造真实的影响。
+    </p>
   </section>
 
-  <!-- Tabs -->
+  <!-- 5 大支柱 Tab 栏 (默认预渲染中文) -->
   <section class="w-full mb-3 relative z-10">
-    <div class="flex gap-2 overflow-x-auto hide-scrollbar py-1" id="tabs"></div>
+    <div class="flex gap-2 overflow-x-auto hide-scrollbar py-1" id="tabs">
+      <button type="button" onclick="window.showPillar(0)" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all bg-[#A2ECBA] text-[#490062] shadow-md scale-105">性别平等</button>
+      <button type="button" onclick="window.showPillar(1)" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all bg-black/30 text-white/90 hover:bg-black/40 border border-white/10">个性多元</button>
+      <button type="button" onclick="window.showPillar(2)" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all bg-black/30 text-white/90 hover:bg-black/40 border border-white/10">跨界融合</button>
+      <button type="button" onclick="window.showPillar(3)" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all bg-black/30 text-white/90 hover:bg-black/40 border border-white/10">世代共融</button>
+      <button type="button" onclick="window.showPillar(4)" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all bg-black/30 text-white/90 hover:bg-black/40 border border-white/10">无障碍与包容</button>
+    </div>
   </section>
 
-  <!-- Content -->
-  <section id="content" class="mint-card p-5 rounded-2xl flex-1 border-t-4 border-t-[#69008C] relative z-10"></section>
+  <!-- 支柱详情展示卡片 (默认预渲染) -->
+  <section id="content" class="lilac-card p-5 rounded-2xl flex-1 border-t-4 border-t-[#A2ECBA] relative z-10">
+    <div>
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <h2 class="text-base font-black text-white tracking-tight">GENDER 性别平等</h2>
+        <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-[#A2ECBA]/15 text-[#A2ECBA] border border-[#A2ECBA]/30 whitespace-nowrap">平等发展 • 职场包容</span>
+      </div>
+      <p class="text-xs leading-relaxed text-white/90 font-normal mb-4">
+        推动性别平等与包容性的职业发展。关注男性与女性的共同成长，打造更加包容的职场环境。通过午间TA力量、亲子活动，以及与 WLB Lab 平衡工作坊等项目，连接发展、生活与多元体验。
+      </p>
+    </div>
+    <div class="pt-2 border-t border-white/10">
+      <div class="text-[10px] font-black text-[#A2ECBA] mb-2 uppercase tracking-wider flex items-center gap-1.5">
+        <span class="w-1.5 h-3 bg-[#E1000F] rounded-full inline-block"></span>
+        <span>2026主要活动</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="mint-pill px-2.5 py-1 rounded-lg text-[11px] tracking-wide">IWD 2026 国际妇女节活动</span>
+        <span class="mint-pill px-2.5 py-1 rounded-lg text-[11px] tracking-wide">午间她力量 Lunchtime Shero</span>
+        <span class="mint-pill px-2.5 py-1 rounded-lg text-[11px] tracking-wide">平衡研究室 WLB Lab</span>
+        <span class="mint-pill px-2.5 py-1 rounded-lg text-[11px] tracking-wide">世代花园计划 Generations Garden</span>
+      </div>
+    </div>
+  </section>
 
   <script>
-    const i18n = {
+    var i18n = {
       zh: {
         title: "员工资源小组",
         slogan: "联结 • 共创 • 影响力",
@@ -96,4 +125,95 @@
         items: [
           { name: "性别平等", title: "GENDER 性别平等", subtitle: "平等发展 • 职场包容", desc: "推动性别平等与包容性的职业发展。关注男性与女性的共同成长，打造更加包容的职场环境。通过午间TA力量、亲子活动，以及与 WLB Lab 平衡工作坊等项目，连接发展、生活与多元体验。", tags: ["IWD 2026 国际妇女节活动", "午间她力量 Lunchtime Shero", "平衡研究室 WLB Lab", "世代花园计划 Generations Garden"] },
           { name: "个性多元", title: "PERSONALITY 个性多元", subtitle: "认知探索 • 优势释放", desc: "探索自我认知，释放个体优势，扩大个人正向影响力。通过互动式工作坊与交流，帮助员工了解个性、优势与成长路径。代表性项目天赋魔镜结合 DiSC 与 MBTI 探索，广受欢迎，帮助大家更好地理解自己与他人。", tags: ["天赋魔镜@DiSC/HOGAN/MBTI", "斜杠工坊 The Slash Lab", "魔力导师课堂 Mentors Academy", "勇气回声剧场 Echoes of Your Voice"] },
-          { name: "跨界融合", title: "X-PILLAR 跨界融合", subtitle: "跨界连接 • 创新赋能", desc: "作为 2026 年全新设立的支柱，X-PILLAR 象征跨界融合与无限可能，X 代表尚未被定义、持续拓展的新维度。同时 X-PILLAR 致力于连接多元人才与资源，支持员工自发社群和创新平台的发展，统筹 ERG 年度活动，激发跨界协作，为个人成长和业务创新赋能。", tags: ["斜杠工坊 The Slash Hub", "女性联盟 Women Associati
+          { name: "跨界融合", title: "X-PILLAR 跨界融合", subtitle: "跨界连接 • 创新赋能", desc: "作为 2026 年全新设立的支柱，X-PILLAR 象征跨界融合与无限可能，X 代表尚未被定义、持续拓展的新维度。同时 X-PILLAR 致力于连接多元人才与资源，支持员工自发社群和创新平台的发展，统筹 ERG 年度活动，激发跨界协作，为个人成长和业务创新赋能。", tags: ["斜杠工坊 The Slash Hub", "女性联盟 Women Association", "ERG 年度活动 ERG Annual Event"] },
+          { name: "世代共融", title: "GENERATION 世代共融", subtitle: "代际对话 • 面向未来", desc: "连接不同世代，促进协作与未来探索。通过对话与交流，连接不同代际的视角与经验，促进理解与共创。代表性项目跨界拿捏计划（GenBridge）广受欢迎，推动不同世代之间的深度对话，并延伸至对未来议题（如 AI）的探索，2026 年也将持续推进。", tags: ["跨界拿捏计划 GenBridge", "世代新聚场 Generation Nexus Fair", "GenInfinity+"] },
+          { name: "无障碍与包容", title: "DISABILITY 无障碍与包容", subtitle: "多元关怀 • 融入日常", desc: "打造更可及、更包容的环境。聚焦自闭症及残障群体的支持与关怀，提升对无障碍与多元能力的理解与认知。代表性项目如午间电影院（Midday Cinema）、与梦同行（Power to Ride）以及融合之路工作坊（Road to Inclusion Workshop）等，已成为广受欢迎的 ERG 活动，让包容与理解真正融入日常。", tags: ["视界之外 Beyond Sight", "同频时光 Together We Make", "黑暗中对话工作坊 Dialogue in the Dark", "微光成炬 Sparks to Flame"] }
+        ]
+      },
+      en: {
+        title: "Employee Resource Group",
+        slogan: "Connection • Co-Creation • Impact",
+        desc: "Henkel China ERG (Employee Resource Group) is an employee-driven platform for connection, co-creation and impact. It connects people across teams and perspectives, creating a space where ideas are not only shared, but brought to life. Through meaningful initiatives, ERG empowers employees to go beyond participation — to shape culture, amplify voices, and create real impact within and beyond Henkel.",
+        initiativesLabel: "2026 Key Events",
+        items: [
+          { name: "Gender", title: "GENDER", subtitle: "Equality & Inclusive Growth", desc: "Empowering gender equality and inclusive career development. Supporting both women and men in their career growth, while fostering an inclusive workplace culture. Through initiatives such as Lunchtime Shero, parenting activities and WLB Lab, ERG Gender brings development, balance and connection to life.", tags: ["IWD 2026", "Lunchtime Shero", "WLB Lab", "Generations Garden"] },
+          { name: "Personality", title: "PERSONALITY", subtitle: "Self-Awareness & Strengths", desc: "Enhancing self-awareness to realize strengths and increase positive influence. Exploring personality, strengths and growth through interactive workshops and shared experiences. Signature programs like The Magic Mirror — featuring DiSC and MBTI explorations — have been highly engaging, helping employees better understand themselves and others.", tags: ["The Magic Mirror @DiSC/HOGAN/MBTI", "The Slash Lab", "Mentors Academy", "Echoes of Your Voice"] },
+          { name: "X-Pillar", title: "X-PILLAR", subtitle: "Cross-Pillar & Innovation", desc: "Introduced in 2026, X-PILLAR is a platform for cross-pillar collaboration and innovation. By connecting diverse talent and resources, supporting employee-led communities, and coordinating annual ERG initiatives, it enables personal growth and business impact.", tags: ["The Slash Hub", "Women Association", "ERG Annual Event"] },
+          { name: "Generation", title: "GENERATION", subtitle: "Connecting Ages & Future", desc: "Connecting generations for collaboration and future exploration. Bridging perspectives across generations through open dialogue and shared experiences. Programs like GenBridge have been highly engaging, fostering meaningful conversations across generations, while also exploring future topics such as AI — a journey that will continue into 2026.", tags: ["GenBridge", "Generation Nexus Fair", "GenInfinity+"] },
+          { name: "Disability", title: "DISABILITY", subtitle: "Accessibility & Empathy", desc: "Building a more accessible and inclusive environment. Focusing on supporting individuals with autism and diverse abilities, while raising awareness of accessibility and inclusion. Signature initiatives such as Midday Cinema, Power to Ride and the Road to Inclusion Workshop have become highly engaging programs, bringing empathy, understanding and meaningful impact into everyday experiences.", tags: ["Beyond Sight", "Together We Make", "Dialogue in the Dark", "Sparks to Flame"] }
+        ]
+      }
+    };
+
+    var currentLang = 'zh';
+    var currentIndex = 0;
+
+    window.setLang = function(lang) {
+      currentLang = lang;
+      var d = i18n[lang];
+
+      var btnZh = document.getElementById('btn-zh');
+      var btnEn = document.getElementById('btn-en');
+      if (btnZh && btnEn) {
+        btnZh.className = "px-3 py-0.5 rounded-full text-[11px] font-black transition-all " + (lang === 'zh' ? 'bg-[#A2ECBA] text-[#490062] shadow-sm' : 'text-white/80 hover:text-white');
+        btnEn.className = "px-3 py-0.5 rounded-full text-[11px] font-black transition-all " + (lang === 'en' ? 'bg-[#A2ECBA] text-[#490062] shadow-sm' : 'text-white/80 hover:text-white');
+      }
+
+      var titleEl = document.getElementById('txt-title');
+      var sloganEl = document.getElementById('txt-slogan');
+      var descEl = document.getElementById('txt-desc');
+      if (titleEl) titleEl.innerText = d.title;
+      if (sloganEl) sloganEl.innerText = d.slogan;
+      if (descEl) descEl.innerText = d.desc;
+
+      window.renderTabs();
+      window.showPillar(currentIndex);
+    };
+
+    window.renderTabs = function() {
+      var tabs = document.getElementById('tabs');
+      if (!tabs) return;
+      var items = i18n[currentLang].items;
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        var isAct = (i === currentIndex);
+        var cls = isAct ? 'bg-[#A2ECBA] text-[#490062] shadow-md scale-105' : 'bg-black/30 text-white/90 hover:bg-black/40 border border-white/10';
+        html += '<button type="button" onclick="window.showPillar(' + i + ')" class="px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap transition-all ' + cls + '">' + items[i].name + '</button>';
+      }
+      tabs.innerHTML = html;
+    };
+
+    window.showPillar = function(idx) {
+      currentIndex = idx;
+      var p = i18n[currentLang].items[idx];
+      var content = document.getElementById('content');
+      if (!content) return;
+
+      var tagsHtml = '';
+      for (var j = 0; j < p.tags.length; j++) {
+        tagsHtml += '<span class="mint-pill px-2.5 py-1 rounded-lg text-[11px] tracking-wide">' + p.tags[j] + '</span>';
+      }
+
+      content.innerHTML = 
+        '<div>' +
+          '<div class="flex items-start justify-between gap-2 mb-2">' +
+            '<h2 class="text-base font-black text-white tracking-tight">' + p.title + '</h2>' +
+            '<span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-[#A2ECBA]/15 text-[#A2ECBA] border border-[#A2ECBA]/30 whitespace-nowrap">' + p.subtitle + '</span>' +
+          '</div>' +
+          '<p class="text-xs leading-relaxed text-white/90 font-normal mb-4">' + p.desc + '</p>' +
+        '</div>' +
+        '<div class="pt-2 border-t border-white/10">' +
+          '<div class="text-[10px] font-black text-[#A2ECBA] mb-2 uppercase tracking-wider flex items-center gap-1.5">' +
+            '<span class="w-1.5 h-3 bg-[#E1000F] rounded-full inline-block"></span>' +
+            '<span>' + i18n[currentLang].initiativesLabel + '</span>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+        '</div>';
+
+      window.renderTabs();
+    };
+  </script>
+</body>
+</html>
+
+    
