@@ -4,121 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Henkel China ERG 2026</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
-    
-    :root {
-      --henkel-red: #E1000F;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
     
     body {
       background-color: #090d16;
       color: #f3f4f6;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
-
-    /* 极致磨砂玻璃态 */
-    .glass-card {
-      background: rgba(18, 24, 38, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-    }
-    
-    .glass-subcard {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    /* 隐藏滚动条 */
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* 动态渐变网格背景 */
-    .bg-grid {
-      background-size: 24px 24px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    }
-
-    /* 平滑切换动效 */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fadeInUp {
-      animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .glass-card { background: rgba(18, 24, 38, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .bg-grid { background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 24px 24px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto relative overflow-x-hidden bg-grid">
+<body class="min-h-screen flex flex-col p-4 max-w-md mx-auto bg-grid">
 
-  <!-- 动态光晕 (随着主题色切换会平滑变色) -->
-  <div id="glow-ambient-1" class="fixed top-[-10%] left-[-15%] w-[320px] h-[320px] rounded-full bg-red-600/15 blur-[120px] pointer-events-none transition-all duration-700"></div>
-  <div id="glow-ambient-2" class="fixed bottom-[15%] right-[-15%] w-[280px] h-[280px] rounded-full bg-blue-600/10 blur-[100px] pointer-events-none transition-all duration-700"></div>
-
-  <!-- 顶部 Header + 语言切换器 -->
-  <header class="w-full mb-3.5 relative z-10 pt-1">
-    <div class="flex items-center justify-between mb-2.5">
-      <!-- 品牌徽标 -->
-      <div class="flex items-center gap-2">
-        <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wider bg-red-600/20 text-red-400 border border-red-500/30 uppercase flex items-center gap-1.5 shadow-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-          Henkel China
-        </span>
-        <span id="txt-badge-year" class="text-[11px] text-gray-400 font-medium tracking-wide">Outlook 2026</span>
-      </div>
-
-      <!-- 语言切换开关 (CN / EN) -->
-      <div class="bg-gray-900/80 p-0.5 rounded-full border border-white/10 flex items-center shadow-inner">
-        <button onclick="switchLanguage('zh')" id="lang-btn-zh" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all bg-red-600 text-white shadow-sm">中</button>
-        <button onclick="switchLanguage('en')" id="lang-btn-en" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all text-gray-400 hover:text-white">EN</button>
+  <!-- Header -->
+  <header class="mb-4">
+    <div class="flex items-center justify-between mb-3">
+      <div class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-red-600/20 text-red-400 border border-red-500/30 uppercase">Henkel China</div>
+      <!-- 语言切换 -->
+      <div class="bg-gray-900 p-0.5 rounded-full border border-white/10 flex">
+        <button onclick="setLang('zh')" id="btn-zh" class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white">中</button>
+        <button onclick="setLang('en')" id="btn-en" class="px-3 py-1 rounded-full text-[11px] font-bold text-gray-400">EN</button>
       </div>
     </div>
-
-    <h1 id="txt-main-title" class="text-2xl font-black text-white tracking-tight leading-tight">
-      多元共融员工联盟
-    </h1>
-    <p id="txt-sub-title" class="text-[11px] font-semibold text-gray-400 uppercase tracking-widest mt-0.5">
-      Employee Resource Group
-    </p>
+    <h1 id="txt-title" class="text-2xl font-black text-white">多元共融员工联盟</h1>
+    <p class="text-[11px] font-semibold text-gray-400 tracking-widest mt-1 uppercase">Employee Resource Group</p>
   </header>
 
-  <!-- ERG 愿景核心卡片 -->
-  <section class="glass-card w-full p-4 rounded-2xl mb-3 relative z-10 border-l-4 border-l-red-500 overflow-hidden">
-    <div class="flex items-center gap-1.5 text-xs font-bold text-red-400 uppercase tracking-wider mb-1.5">
-      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-      <span id="txt-pillars-slogan">联结 • 共创 • 影响力</span>
-    </div>
-    <p id="txt-pillars-desc" class="text-xs leading-relaxed text-gray-300">
-      由员工主导的多元共融平台，打破团队与思维边界。赋能每一位汉高同仁超越常规参与——共同塑造企业文化、传递多元声音、创造深远影响。
-    </p>
+  <!-- Overview -->
+  <section class="glass-card p-4 rounded-2xl mb-4 border-l-4 border-l-red-500">
+    <p id="txt-desc" class="text-xs leading-relaxed text-gray-300">由员工主导的多元共融平台，打破团队与思维边界。赋能每一位汉高同仁跨越简单参与——共同塑造企业文化、传递真实声音、创造实质影响力。</p>
   </section>
 
-  <!-- 支柱导航标签 (Tab Selector) -->
-  <section class="w-full mb-3 relative z-10">
-    <div class="text-[11px] font-bold text-gray-400 mb-1.5 px-0.5 flex justify-between items-center">
-      <span id="txt-tab-label">探索 4 大核心支柱</span>
-      <span class="text-[10px] text-gray-500 font-mono">4 PILLARS</span>
-    </div>
-    <div class="flex gap-2 overflow-x-auto hide-scrollbar py-0.5" id=
+  <!-- Tabs -->
+  <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-4" id="tabs"></div>
+
+  <!-- Content -->
+  <section id="content" class="glass-card p-5 rounded-2xl flex-1 border-t-2"></section>
+
+  <script>
+    const i18n = {
+      zh: {
+        title: "多元共融员工联盟",
+        desc: "由员工主导的多元共融平台，打破团队与思维边界。赋能每一位汉高同仁跨越简单参与——共同塑造企业文化、传递真实声音、创造实质影响力。",
+        items: [
+          { name: "性别平等", title: "ERG Gender", desc: "赋能职场性别平等与多元职业发展。", tags: ["Lunchtime Shero", "Parenting", "WLB Lab"] },
+          { name: "个性多元", title: "ERG Personality", desc: "深化自我认知，发现独特优势与潜能。", tags: ["Magic Mirror", "DiSC", "MBTI"] },
+          { name: "跨代沟通", title: "ERG Generation", desc: "连接跨代际智慧，探索 AI 时代新模式。", tags: ["GenBridge", "AI Future", "Mentoring"] },
+          { name: "身心障碍", title: "ERG Disability", desc: "打造无障碍环境，提升同理心与包容度。", tags: ["Cinema", "Power to Ride", "Inclusion"] }
+        ]
+      },
+      en: {
+        title: "Employee Resource Group",
+        desc: "An employee-driven platform connecting people across teams and perspectives. Empowering everyone to shape culture, amplify voices, and create real impact.",
+        items: [
+          { name: "Gender", title: "ERG Gender", desc: "Empowering gender equality and career growth.", tags: ["Lunchtime Shero", "Parenting", "WLB Lab"] },
+          { name: "Personality", title: "ERG Personality", desc: "Enhancing self-awareness and unique strengths.", tags: ["Magic Mirror", "DiSC", "MBTI"] },
+          { name: "Generation", title: "ERG Generation", desc: "Connecting generations for future AI topics.", tags: ["GenBridge", "AI Future", "Mentoring"] },
+          { name: "Disability", title: "ERG Disability", desc: "Building an accessible and empathetic environment.", tags: ["Cinema", "Power to Ride", "Inclusion"] }
+        ]
+      }
+    };
+
+    let lang = 'zh';
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btn-zh').className = `px-3 py-1 rounded-full text-[11px] font-bold ${lang==='zh'?'bg-red-600 text-white':'text-gray-400'}`;
+      document.getElementById('btn-en').className = `px-3 py-1 rounded-full text-[11px] font-bold ${lang==='en'?'bg-red-600 text-white':'text-gray-400'}`;
+      document.getElementById('txt-title').innerText = i18n[lang].title;
+      document.getElementById('txt-desc').innerText = i18n[lang].desc;
+      renderTabs();
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = i18n[lang].items.map((item, i) => `
+        <button onclick="show(${i})" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${i===0?'bg-red-600 text-white':'bg-gray-800 text-gray-400'}">
+          ${item.name}
+        </button>`).join('');
+      show(0);
+    }
+
+    function show(idx) {
+      const p = i18n[lang].items[idx];
+      document.getElementById('content').innerHTML = `
+        <h2 class="text-lg font-bold text-white mb-2">${p.title}</h2>
+        <p class="text-xs text-gray-300 mb-6">${p.desc}</p>
+        <div class="flex flex-wrap gap-2">
+          ${p.tags.map(t => `<span class="px-3 py-1 rounded-lg text-[10px] bg-white/5 border border-white/10 text-gray-300">${t}</span>`).join('')}
+        </div>`;
+      // 更新 Tab 颜色
+      document.querySelectorAll('#tabs button').forEach((b, i) => {
+        b.className = `px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap ${i===idx?'bg-red-600 text-white':'bg-gray-800 text-gray-400'}`;
+      });
+    }
+
+    setLang('zh');
+  </script>
+</body>
+</html>
+
+
+    
