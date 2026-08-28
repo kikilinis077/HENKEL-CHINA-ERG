@@ -4,111 +4,286 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Henkel China ERG 2026</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
-    
-    :root {
-      --dark-lilac: #69008C;
-      --bright-mint: #A2ECBA;
-      --henkel-red: #E1000F;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
       background: linear-gradient(145deg, #8200ab 0%, #69008C 50%, #540070 100%);
       color: #FFFFFF;
-      font-family: 'Outfit', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-top: max(16px, env(safe-area-inset-top));
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Outfit', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 12px 14px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
       min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    .bright-purple-card {
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.18);
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .mint-pill {
-      background-color: rgba(162, 236, 186, 0.22);
+    /* 顶部 Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .badge-henkel {
+      background: #E1000F;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lang-switch {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 2px;
+      display: flex;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #A2ECBA;
+      color: #540070;
+    }
+    .main-title {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .sub-title {
+      font-size: 9px;
+      font-weight: 800;
       color: #A2ECBA;
-      border: 1px solid rgba(162, 236, 186, 0.45);
-      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* 磨砂卡片基础 */
+    .card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    /* 简介卡片 */
+    .intro-card {
+      border-left: 4px solid #E1000F;
+    }
+    .intro-tag {
+      font-size: 10px;
+      font-weight: 900;
+      color: #A2ECBA;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .intro-tag::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A2ECBA;
+    }
+    .intro-text {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 400;
+    }
+
+    /* 5 大 Tab 布局（两行固定平铺） */
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .tab-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .tab-btn.col-2 { grid-column: span 2; }
+    .tab-btn.col-3 { grid-column: span 3; }
+    .tab-btn.active {
+      background: #A2ECBA;
+      color: #540070;
+      border-color: #A2ECBA;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 详情卡片 */
+    .content-card {
+      border-top: 3px solid #A2ECBA;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pillar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .pillar-title {
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .pillar-badge {
+      font-size: 9px;
+      font-weight: 800;
+      color: #A2ECBA;
+      background: rgba(162, 236, 186, 0.2);
+      border: 1px solid rgba(162, 236, 186, 0.35);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pillar-desc {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* 活动标签区域（紧跟在描述文字后面） */
+    .events-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 7px;
+    }
+    .events-title {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #A2ECBA;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+    }
+    .events-title::before {
+      content: '';
+      width: 3px;
+      height: 8px;
+      border-radius: 2px;
+      background: #E1000F;
+    }
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .event-pill {
+      background: rgba(162, 236, 186, 0.18);
+      border: 1px solid rgba(162, 236, 186, 0.35);
+      color: #A2ECBA;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 6px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
     }
   </style>
 </head>
-<body class="flex flex-col justify-center px-4 py-2 max-w-md mx-auto relative select-none">
+<body>
 
-  <!-- 背景柔光装饰 -->
-  <div class="fixed top-[-10%] right-[-10%] w-[260px] h-[260px] rounded-full bg-[#A2ECBA]/25 blur-[90px] pointer-events-none"></div>
-  <div class="fixed bottom-[10%] left-[-10%] w-[240px] h-[240px] rounded-full bg-[#ff2e3f]/20 blur-[100px] pointer-events-none"></div>
-
-  <!-- Header -->
-  <header class="w-full mb-3 relative z-10">
-    <div class="flex items-center justify-between mb-2">
-      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-[#E1000F] text-white uppercase shadow">
-        Henkel China
-      </span>
-      <!-- 语言切换开关 -->
-      <div class="bg-black/25 p-0.5 rounded-full border border-white/30 flex items-center shadow-sm">
-        <button type="button" onclick="window.setLang('zh')" id="btn-zh" class="px-3 py-0.5 rounded-full text-[11px] font-black transition-all bg-[#A2ECBA] text-[#540070] shadow">中</button>
-        <button type="button" onclick="window.setLang('en')" id="btn-en" class="px-3 py-0.5 rounded-full text-[11px] font-bold transition-all text-white/90 hover:text-white">EN</button>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <span class="badge-henkel">Henkel China</span>
+        <div class="lang-switch">
+          <button type="button" onclick="setLang('zh')" id="btn-zh" class="lang-btn active">中</button>
+          <button type="button" onclick="setLang('en')" id="btn-en" class="lang-btn">EN</button>
+        </div>
       </div>
-    </div>
-    <h1 id="txt-title" class="text-xl font-black text-white tracking-tight leading-tight">员工资源小组</h1>
-    <p class="text-[10px] font-black text-[#A2ECBA] tracking-widest uppercase mt-0.5">Employee Resource Group</p>
-  </header>
+      <h1 id="txt-title" class="main-title">员工资源小组</h1>
+      <p class="sub-title">Employee Resource Group</p>
+    </header>
 
-  <!-- 愿景概览卡片 -->
-  <section class="bright-purple-card w-full p-3.5 rounded-2xl mb-3 relative z-10 border-l-4 border-l-[#E1000F]">
-    <div class="text-[11px] font-black text-[#A2ECBA] uppercase tracking-wider mb-1 flex items-center gap-1.5">
-      <span class="w-1.5 h-1.5 rounded-full bg-[#A2ECBA]"></span>
-      <span id="txt-slogan">联结 • 共创 • 影响力</span>
-    </div>
-    <p id="txt-desc" class="text-xs leading-relaxed text-white font-medium">
-      Henkel China ERG（员工资源小组）是一个连接、共创与影响力的平台。在这里，不同的人被连接在一起，让想法不仅被表达，更被实现。通过一系列有温度的项目与活动，ERG 鼓励每一位员工超越“参与”，共同塑造文化、放大声音，并创造真实的影响。
-    </p>
-  </section>
+    <!-- Overview -->
+    <section class="card intro-card">
+      <div class="intro-tag" id="txt-slogan">联结 • 共创 • 影响力</div>
+      <p id="txt-desc" class="intro-text">
+        Henkel China ERG（员工资源小组）是一个连接、共创与影响力的平台。在这里，不同的人被连接在一起，让想法不仅被表达，更被实现。通过一系列有温度的项目与活动，ERG 鼓励每一位员工超越“参与”，共同塑造文化、放大声音，并创造真实的影响。
+      </p>
+    </section>
 
-  <!-- 5 大支柱 Tab 栏 -->
-  <section class="w-full mb-3 relative z-10">
-    <div class="grid grid-cols-6 gap-1.5" id="tabs">
-      <button type="button" onclick="window.showPillar(0)" class="col-span-2 py-2 px-1 rounded-xl text-xs font-black text-center transition-all bg-[#A2ECBA] text-[#540070] shadow-md">性别平等</button>
-      <button type="button" onclick="window.showPillar(1)" class="col-span-2 py-2 px-1 rounded-xl text-xs font-black text-center transition-all bg-white/20 text-white hover:bg-white/30 border border-white/20">个性多元</button>
-      <button type="button" onclick="window.showPillar(2)" class="col-span-2 py-2 px-1 rounded-xl text-xs font-black text-center transition-all bg-white/20 text-white hover:bg-white/30 border border-white/20">跨界融合</button>
-      <button type="button" onclick="window.showPillar(3)" class="col-span-3 py-2 px-1 rounded-xl text-xs font-black text-center transition-all bg-white/20 text-white hover:bg-white/30 border border-white/20">世代共融</button>
-      <button type="button" onclick="window.showPillar(4)" class="col-span-3 py-2 px-1 rounded-xl text-xs font-black text-center transition-all bg-white/20 text-white hover:bg-white/30 border border-white/20">无障碍与包容</button>
-    </div>
-  </section>
+    <!-- Tabs 5 大支柱 -->
+    <section class="tabs-grid" id="tabs">
+      <button type="button" onclick="showPillar(0)" class="tab-btn col-2 active">性别平等</button>
+      <button type="button" onclick="showPillar(1)" class="tab-btn col-2">个性多元</button>
+      <button type="button" onclick="showPillar(2)" class="tab-btn col-2">跨界融合</button>
+      <button type="button" onclick="showPillar(3)" class="tab-btn col-3">世代共融</button>
+      <button type="button" onclick="showPillar(4)" class="tab-btn col-3">无障碍与包容</button>
+    </section>
 
-  <!-- 支柱详情展示卡片 -->
-  <section id="content" class="bright-purple-card p-4 rounded-2xl border-t-4 border-t-[#A2ECBA] relative z-10">
-    <div class="flex items-start justify-between gap-2 mb-2">
-      <h2 class="text-base font-black text-white tracking-tight">GENDER 性别平等</h2>
-      <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#A2ECBA]/25 text-[#A2ECBA] border border-[#A2ECBA]/40 whitespace-nowrap">平等发展 • 职场包容</span>
-    </div>
-    <p class="text-xs leading-relaxed text-white font-normal mb-3.5">
-      推动性别平等与包容性的职业发展。关注男性与女性的共同成长，打造更加包容的职场环境。通过午间TA力量、亲子活动，以及与 WLB Lab 平衡工作坊等项目，连接发展、生活与多元体验。
-    </p>
-    <div class="pt-2.5 border-t border-white/20">
-      <div class="text-[10px] font-black text-[#A2ECBA] mb-2 uppercase tracking-wider flex items-center gap-1.5">
-        <span class="w-1.5 h-3 bg-[#E1000F] rounded-full inline-block"></span>
-        <span>2026主要活动</span>
+    <!-- 详情展示卡片 -->
+    <section id="content" class="card content-card">
+      <div class="pillar-header">
+        <h2 class="pillar-title">GENDER 性别平等</h2>
+        <span class="pillar-badge">平等发展 • 职场包容</span>
       </div>
-      <!-- 2 列网格排布 -->
-      <div class="grid grid-cols-2 gap-1.5">
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">IWD 2026 妇女节活动</span>
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">午间她力量 Lunchtime</span>
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">平衡研究室 WLB Lab</span>
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">世代花园计划 Generations</span>
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">为爱焕新颜 Father's Day</span>
-        <span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">创想工坊 Think Tank</span>
+      <p class="pillar-desc">
+        推动性别平等与包容性的职业发展。关注男性与女性的共同成长，打造更加包容的职场环境。通过午间TA力量、亲子活动，以及与 WLB Lab 平衡工作坊等项目，连接发展、生活与多元体验。
+      </p>
+      <div class="events-section">
+        <div class="events-title">2026主要活动</div>
+        <div class="events-grid">
+          <div class="event-pill">IWD 2026 妇女节活动</div>
+          <div class="event-pill">午间她力量 Lunchtime</div>
+          <div class="event-pill">平衡研究室 WLB Lab</div>
+          <div class="event-pill">世代花园计划 Generations</div>
+          <div class="event-pill">为爱焕新颜 Father's Day</div>
+          <div class="event-pill">创想工坊 Think Tank</div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <script>
     var i18n = {
@@ -203,69 +378,56 @@
     var currentLang = 'zh';
     var currentIndex = 0;
 
-    window.setLang = function(lang) {
+    function setLang(lang) {
       currentLang = lang;
       var d = i18n[lang];
 
-      var btnZh = document.getElementById('btn-zh');
-      var btnEn = document.getElementById('btn-en');
-      if (btnZh && btnEn) {
-        btnZh.className = "px-3 py-0.5 rounded-full text-[11px] font-black transition-all " + (lang === 'zh' ? 'bg-[#A2ECBA] text-[#540070] shadow' : 'text-white/90 hover:text-white');
-        btnEn.className = "px-3 py-0.5 rounded-full text-[11px] font-black transition-all " + (lang === 'en' ? 'bg-[#A2ECBA] text-[#540070] shadow' : 'text-white/90 hover:text-white');
-      }
+      document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+      document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
 
-      var titleEl = document.getElementById('txt-title');
-      var sloganEl = document.getElementById('txt-slogan');
-      var descEl = document.getElementById('txt-desc');
-      if (titleEl) titleEl.innerText = d.title;
-      if (sloganEl) sloganEl.innerText = d.slogan;
-      if (descEl) descEl.innerText = d.desc;
+      document.getElementById('txt-title').innerText = d.title;
+      document.getElementById('txt-slogan').innerText = d.slogan;
+      document.getElementById('txt-desc').innerText = d.desc;
 
-      window.renderTabs();
-      window.showPillar(currentIndex);
-    };
+      renderTabs();
+      showPillar(currentIndex);
+    }
 
-    window.renderTabs = function() {
+    function renderTabs() {
       var tabs = document.getElementById('tabs');
-      if (!tabs) return;
       var items = i18n[currentLang].items;
       var html = '';
       for (var i = 0; i < items.length; i++) {
         var isAct = (i === currentIndex);
-        var cls = isAct ? 'bg-[#A2ECBA] text-[#540070] shadow-md scale-[1.02]' : 'bg-white/20 text-white hover:bg-white/30 border border-white/20';
-        var colSpan = (i < 3) ? 'col-span-2' : 'col-span-3';
-        html += '<button type="button" onclick="window.showPillar(' + i + ')" class="' + colSpan + ' py-2 px-1 rounded-xl text-xs font-black text-center transition-all truncate ' + cls + '">' + items[i].name + '</button>';
+        var colClass = (i < 3) ? 'col-2' : 'col-3';
+        html += '<button type="button" onclick="showPillar(' + i + ')" class="tab-btn ' + colClass + (isAct ? ' active' : '') + '">' + items[i].name + '</button>';
       }
       tabs.innerHTML = html;
-    };
+    }
 
-    window.showPillar = function(idx) {
+    function showPillar(idx) {
       currentIndex = idx;
       var p = i18n[currentLang].items[idx];
       var content = document.getElementById('content');
-      if (!content) return;
 
       var tagsHtml = '';
       for (var j = 0; j < p.tags.length; j++) {
-        tagsHtml += '<span class="mint-pill px-2 py-1.5 rounded-lg text-[10px] leading-tight text-center flex items-center justify-center">' + p.tags[j] + '</span>';
+        tagsHtml += '<div class="event-pill">' + p.tags[j] + '</div>';
       }
 
       content.innerHTML = 
-        '<div class="flex items-start justify-between gap-2 mb-2">' +
-          '<h2 class="text-base font-black text-white tracking-tight">' + p.title + '</h2>' +
-          '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#A2ECBA]/25 text-[#A2ECBA] border border-[#A2ECBA]/40 whitespace-nowrap">' + p.subtitle + '</span>' +
+        '<div class="pillar-header">' +
+          '<h2 class="pillar-title">' + p.title + '</h2>' +
+          '<span class="pillar-badge">' + p.subtitle + '</span>' +
         '</div>' +
-        '<p class="text-xs leading-relaxed text-white font-normal mb-3.5">' + p.desc + '</p>' +
-        '<div class="pt-2.5 border-t border-white/20">' +
-          '<div class="text-[10px] font-black text-[#A2ECBA] mb-2 uppercase tracking-wider flex items-center gap-1.5">' +
-            '<span class="w-1.5 h-3 bg-[#E1000F] rounded-full inline-block"></span>' +
-            '<span>' + i18n[currentLang].initiativesLabel + '</span>' +
-          '</div>' +
-          '<div class="grid grid-cols-2 gap-1.5">' + tagsHtml + '</div>' +
+        '<p class="pillar-desc">' + p.desc + '</p>' +
+        '<div class="events-section">' +
+          '<div class="events-title">' + i18n[currentLang].initiativesLabel + '</div>' +
+          '<div class="events-grid">' + tagsHtml + '</div>' +
         '</div>';
 
-      window.renderTabs();
-    };
+      renderTabs();
+    }
   </script>
 </body>
 </html>
